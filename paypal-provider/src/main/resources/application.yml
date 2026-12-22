@@ -1,0 +1,13 @@
+# Default to localhost access for the sandbox portfolio application.
+server:
+  address: "${PROVIDER_BIND_ADDRESS:127.0.0.1}"
+  port: "${PROVIDER_PORT:8083}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

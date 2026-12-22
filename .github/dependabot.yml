@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /paypal-provider
+    schedule:
+      interval: weekly
+  - package-ecosystem: maven
+    directory: /payment-processing
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

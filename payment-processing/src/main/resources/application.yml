@@ -1,0 +1,22 @@
+server:
+  address: "${PROCESSING_BIND_ADDRESS:127.0.0.1}"
+  port: "${PROCESSING_PORT:8082}"
+
+spring:
+  datasource:
+    # Embedded database for development and tests. Configure a MySQL URL
+    # and database credentials for persistent runtime operation.
+    url: "${PAYMENT_DB_URL:jdbc:h2:mem:payments;MODE=MySQL;DB_CLOSE_DELAY=-1}"
+    username: "${PAYMENT_DB_USER:sa}"
+    password: "${PAYMENT_DB_PASSWORD:}"
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
